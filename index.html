@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RRB NTPC UG 2026 GK & GS Mastery Studio</title>
+    <meta
+      name="description"
+      content="Offline-first RRB NTPC UG 2026 Zero-to-Hero GK & GS Visual Mastery Studio, Mind-Map & PPT Memory Vault, Sequenced PYQ Trainer & CBT Exam Simulator"
+    />
+    <meta property="og:title" content="RRB NTPC UG 2026 GK & GS Mastery Studio" />
+    <meta
+      property="og:description"
+      content="Offline-first RRB NTPC UG 2026 Zero-to-Hero GK & GS Visual Mastery Studio, Mind-Map & PPT Memory Vault, Sequenced PYQ Trainer & CBT Exam Simulator"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#090B11" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="NTPC GK 26" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('gk_theme_v1');
+          if (t === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          var accent = localStorage.getItem('gk_accent_preset_v1') || 'rose';
+          if (['rose', 'gold', 'emerald', 'sepia'].indexOf(accent) === -1) accent = 'rose';
+          document.documentElement.setAttribute('data-accent', accent);
+
+          var fScale = localStorage.getItem('gk_font_scale_v1') || 'md';
+          var scaleVal = fScale === 'sm' ? '0.94' : fScale === 'lg' ? '1.14' : '1';
+          document.documentElement.style.setProperty('--hindi-font-scale', scaleVal);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

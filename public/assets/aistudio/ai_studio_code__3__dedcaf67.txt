@@ -1,0 +1,155 @@
+Build a complete, flagship, offline-first **RRB NTPC UG 2026 Zero-to-Hero GK & GS Visual Mastery Studio, Mind-Map & PPT Memory Vault, Sequenced PYQ Trainer & CBT Exam Simulator** (Hindi Devanagari + English bracketed technical terms) using React, TypeScript, Tailwind CSS, Express (`server.ts`), Vite PWA, Firebase Authentication & Cloud Firestore, and Google Gemini API (`@google/genai`).
+
+**CRITICAL CONTEXT — ATTACHED 2024 & 2025 PYQ PDFs + BOOKS:**
+I have uploaded my **2024 & 2025 RRB NTPC UG All-Shift PYQ PDFs** (and any initial GK/GS study books/notes) alongside this prompt.
+- **STRICT REAL-DATA EXTRACTION RULE:** Do NOT invent fake or dummy placeholder questions. First inspect every uploaded PDF/file in the workspace (`public/assets/aistudio/` or uploaded attachments), write and execute an automated Python/Node extraction & validation pipeline (`scripts/extractGkDataset.py` + `scripts/buildGkWorkspace.ts`) to parse **100% real verified PYQs** with:
+  - Exact `id`, `examYear` (`2024` | `2025`), `date`, `shiftTime`, `setNum`, `qNum`, `setLabel`, `sourcePage`, `subjectId`, `topicId`, `subBlockOrder`, `subBlockTitle`, `primerSummary`, `question` (clean Unicode Devanagari + bracketed English key terms), `questionImages[]`, 4 clean `options[]` (`text` + optional `images`), verified `answerIndex` (`0–3`), `answerLetter` (`A–D`), `repeatCount`, `repeatedShifts[]`, and `visualRefId`.
+  - Clean Devanagari Unicode validation & repair; log any broken/unparseable/missing-key entries transparently into `meta.excluded[]` (`id`, `reason`).
+  - Include every uploaded PDF inside the **Export / Source Books Modal** so the student can open or download the original shift papers & books offline anytime.
+
+---
+
+### 1. SIGNATURE DESIGN SYSTEM — "MUSEUM ATLAS & BIOLUMINESCENT KNOWLEDGE COCKPIT"
+Make this visually richer, cleaner, and more memorable than a standard test-prep dashboard:
+- **Dual Theme System (Persisted in `localStorage` (`gk_theme_v1`), toggled cleanly from header):**
+  1. **Glacier Opal & Imperial Sapphire Light Mode:** Tinted ice-blue editorial paper (`#E2EAF4`, `#EDF3FA`, `#DFE8F4`), subtle ambient radial aurora gradients, faint `48px` cartographic blueprint grid background, crisp `#091428` ink, **strictly ZERO pure `#FFFFFF`** on cards, modals, or buttons.
+  2. **Midnight Aurora Dark Mode:** Deep cosmic space-navy (`#030612`, `#060E24`) with bioluminescent cyan (`#22D3EE`), royal cobalt (`#2563EB`), and molten amber/gold (`#F59E0B`) accents, frosted glass surfaces (`backdrop-blur`), and high-contrast Pearl-Ivory question cards (`#F3F1EA` with `#0F172A` dark ink) so Hindi Devanagari script, diagrams, and photos read like printed luxury flashcards.
+- **Subject Color DNA (Visual Memory Encoding Across Entire App):**
+  - *History:* Royal Amber / Terracotta (`#D97706` / `#F59E0B`)
+  - *Polity & Constitution:* Imperial Indigo / Violet (`#4F46E5` / `#818CF8`)
+  - *Geography & Environment:* Emerald / Ocean Teal (`#059669` / `#2DD4BF`)
+  - *Biology:* Bio-Mint / Rose (`#10B981` / `#FB7185`)
+  - *Physics & Chemistry:* Electric Cyan / Cobalt (`#0284C7` / `#38BDF8`)
+  - *Economy, Computer & Static GK:* Saffron / Coral Gold (`#EA580C` / `#FBBF24`)
+- **Typography:**
+  - `Bricolage Grotesque` (Display headings), `Plus Jakarta Sans` (UI), `Noto Sans Devanagari` (Hindi text/questions), `JetBrains Mono` with `tabular-nums` (scores, timers, Q#, constitutional articles, dates, percentages).
+- **GPU-Composited Kinetic Animations & Clean A4 Print:**
+  - Strictly `transform` / `opacity` / `filter` animations (breathing ambient aurora background orbs, smooth stage entry transitions, rotating concentric SVG astrolabe/atlas rings on hero artwork, subtle card hover lifts `.card-kinetic`, shimmering progress tracks `.progress-glint`), fully respecting `prefers-reduced-motion`.
+  - `@media print` A4 portrait stylesheet hiding `.no-print` toolbars/headers/chats so any chapter workbook, mind-map, PPT deck, or micro-topic revision sheet prints cleanly.
+
+---
+
+### 2. ZERO-TO-HERO PEDAGOGY & SEQUENCED DATA ARCHITECTURE
+The student is starting GK/GS from **absolute zero** for **RRB NTPC UG 2026** and wants to master the entire syllabus *through* 2024 + 2025 PYQs arranged in an **easy-to-remember logical story sequence** (never chaotic random shift order).
+
+1. **Natural Memory Subject & Chapter Ordering:**
+   - **History (Strict Chronological Flow):** Stone Age & Indus Valley → Vedic Period, Buddhism & Jainism → Mahajanapadas & Maurya Empire → Post-Maurya, Gupta & South Indian Dynasties → Delhi Sultanate & Bhakti/Sufi → Mughal & Maratha Empire → 1857 Revolt & Social Reforms → INC Sessions & Gandhian Era (1915–1947).
+   - **Polity (Constitution Flow):** Making & Foreign Sources → Preamble, Parts & Schedules → Union, Citizenship & Fundamental Rights (Art 12–35 in order) → DPSP & Fundamental Duties → President, PM, Council & Parliament → Judiciary, Governors & State Legislature → Panchayati Raj, Constitutional/Non-Constitutional Bodies & Key Amendments.
+   - **Geography (Map-First Flow):** India Location, Lat/Long & Borders → Himalayas, Mountain Passes & Plains → River Systems & Tributaries (Indus → Ganga → Brahmaputra → Peninsular) → Climate, Monsoon, Soils & Crops → National Parks, Biosphere Reserves & Minerals → Universe, Atmosphere & World Geography.
+   - **Biology (System-by-System):** Cell, Organelles & Tissues → Blood, Heart & Circulation → Digestive, Respiratory & Excretory Systems → Nervous System, Sense Organs & Endocrine Glands → Vitamins, Nutrition & Human Diseases → Plant Kingdom, Photosynthesis & Ecology.
+   - **Physics & Chemistry:** Units, Motion, Force & Gravitation → Work, Energy, Sound & Heat → Light, Mirrors/Lenses & Human Eye → Electricity, Magnetism & Instruments → Atomic Structure & Periodic Table → Acids, Bases, Salts & Chemical Reactions → Metals, Alloys, Ores & Everyday Chemistry.
+   - **Economy & Computer:** National Income & Five-Year Plans → RBI, Monetary Policy, Banking & Budget → Poverty, Unemployment, Welfare Schemes & International Orgs → Computer Architecture, Memory, Networking & Shortcut Keys.
+   - **Static GK (High-Weightage RRB Cluster):** Classical & Folk Dances → Musical Instruments & Gharana Artists → Festivals, Fairs & Temples → UNESCO World Heritage Sites & Monuments → Books, Authors & Awards → Sports Trophies, Venues & Terminology → First in India/World & Research Institutes.
+   - **Current Affairs Capsule (2025–2026 Focus):** Major Appointments, Summits, ISRO/Defense, Sports & National Awards.
+
+2. **Micro-Story Clustering & PYQ Repetition Grouping:**
+   - Inside every chapter, sort PYQs into ordered **Micro-Story Sub-Blocks** (`subBlockOrder`, `subBlockTitle`) with a crisp **2–3 line Beginner Anchor Card (`primerSummary`)** above each block — so the student reads the tiny background story and immediately solves the exact 2024/2025 PYQs asked from it.
+   - Run **Cross-Shift Fact Repetition Detection** across all 2024 & 2025 shifts: compute `repeatCount` and `repeatedShifts[]` so frequently repeated PYQs show a prominent `🔥 Repeated 5×` badge and let beginners prioritize high-ROI questions first.
+
+---
+
+### 3. FLAGSHIP SECTION: VISUAL VAULT (`VisualVaultView`) — "EK BAAR DEKHTE HI YAAD HO JAYE"
+Make the Visual Section truly extraordinary — built specifically for visual memory retention at zero level:
+
+1. **Interactive Visual Mind-Map Studio (Zoomable SVG Tree + Memory Modes):**
+   - Every chapter includes a bespoke, color-coded **Interactive Mind-Map Tree** (`centerTopic` → Subject-colored `microTopicBranches` → compact `leafNodes` with `Emoji/Icon + 2–5 Word Fact Hook`, e.g., `1919 ➔ जलियांवाला बाग ➔ जनरल डायर ➔ हंटर आयोग`).
+   - **Interactive Controls:**
+     - **Zoom In / Zoom Out / Reset Fit / Pan Canvas** + crisp glow highlighting active branch paths from root to leaf.
+     - **Focus Branch Spotlight Mode:** Clicking any single branch dims the rest of the map (`opacity-25`) so a beginner absorbs one micro-topic without visual overwhelm.
+     - **Step-by-Step "Live Teacher Draw" Playback:** Animates branches sequentially (`Branch 1 → Branch 2 → Branch 3...`) with Play/Pause speed toggle so the mind-map builds in front of your eyes.
+     - **Hide-Labels Memory Quiz Mode:** Turns all leaf facts into clickable `?` capsules — tap to test your recall and reveal!
+     - **Node Inspector Drawer:** Clicking any node pops up a crisp 2-bullet detail + matching Wikipedia real photo + "Solve PYQs on this Node" button.
+     - **A4 Print / Export Mind-Map** button.
+
+2. **One-Glance Infographic PPT Memory Slide Decks (Strictly Zero Wall-of-Text):**
+   - Each chapter has an **8–15 Slide Visual PPT Deck** designed like premium visual revision slides (max **35–50 words per slide**, zero prose paragraphs!):
+     - **6 Rich Visual Slide Layouts:**
+       1. `Hero Overview & RRB Weightage Slide` (Subject badge, 3 bullet takeaways, real shift count).
+       2. `Chronological / Step Flow Timeline Slide` (Connected milestone nodes with years/rulers/events).
+       3. `2-Column Comparison / Vs Matrix Slide` (e.g., *Mitosis vs Meiosis*, *Lok Sabha vs Rajya Sabha*, *Concave vs Convex Mirror*).
+       4. `Visual Anatomy / Map + Real Image Callout Slide` (Large diagram or Wikipedia photo paired with 3–4 pointer tags).
+       5. `Mnemonic & Visual Hook Slide` (Highlighted acronym/story box + unforgettable memory trick).
+       6. `⚠️ 2024–2025 Exam Trap & Rapid Recap Slide` (Most confused fact pairs highlighted clearly).
+   - **PPT Presenter Controls:**
+     - Previous / Next buttons, Keyboard Left/Right arrow navigation, clickable Slide Thumbnail Filmstrip, Slide Progress Bar, and **Fullscreen Presentation Mode**.
+     - **Active Recall (Blur-to-Reveal) Toggle:** Blurs key dates, names, articles, or formulas across the slide until tapped — turning passive reading into active recall!
+     - **Audio Read-Aloud Toggle:** Uses browser Web Speech API (`hi-IN` / `en-IN`) with Play/Pause so beginners can listen while reviewing slides.
+     - **"Mark Deck Revised"** progress tracker (persisted in `UserProgress` & Firestore) + **Print PPT Deck as A4 Handout**.
+
+3. **Interactive Labeled SVG Diagrams & Wikipedia / Wikimedia Real Images (`/api/wiki-media`):**
+   - **Custom Interactive Hotspot Diagrams:** Biology (Heart, Brain, Nephron, Cell, Digestive, Endocrine), Geography (Indian River Basins, Himalayan Passes, Monsoon, Atmospheric Layers), Polity (Parliament & Bill Flow, Fundamental Rights & Writs Matrix), Physics/Chem (Ray Diagrams, Periodic Table Trends), History (1857–1947 Freedom Timeline). Supports clicking numbered pins OR **"Hide All Labels Quiz Mode"**.
+   - **Wikipedia & Wikimedia Commons Live Media Proxy (`GET /api/wiki-media?query=...&lang=hi|en`):**
+     - Express backend fetches verified Wikipedia REST summaries, high-res Wikimedia Commons photographs, titles, and attributions (with in-memory LRU cache and CORS-free delivery).
+     - Client automatically caches fetched images into **Cache Storage** so viewed images remain available offline; graceful styled fallback card if offline & uncached.
+     - Click-to-Zoom **High-Res Image Lightbox** + **"PYQs Asked From This Visual"** strip directly under every diagram/photo + **Visual Picture-Quiz Mode** ("Identify this UNESCO Monument / Organ / Scientist / River / Instrument").
+
+---
+
+### 4. MICRO-TOPIC ZERO-LEVEL REVISION SECTION (`RevisionVaultView`)
+Dedicated rapid-revision workspace built for fast zero-level mastery with **ZERO long paragraphs**:
+- **Chapter → Micro-Topic Card Breakdown:** Every chapter splits cleanly into focused **Micro-Topics** (e.g., *Indus Valley → 1. Harappa | 2. Mohenjo-daro | 3. Lothal & Chanhudaro | 4. Dholavira, Kalibangan & Rakhigarhi | 5. Town Planning & Religion*).
+- **Ultra-Short Bullet Format (6–10 Words Max Per Bullet):**
+  - Every bullet strictly follows: `🔹 [Bold Trigger / Keyword] ➔ [Exact 1-Fact Anchor]` (e.g., `🔹 लोथल ➔ भोगवा नदी, गोदीवाड़ा (Dockyard), युगल शवाधान`), with English exam keywords in brackets.
+- **Interactive Controls Inside Every Micro-Topic Card:**
+  1. **Active Recall Blur Switch ("Hide Right Side"):** Blurs everything after `➔` on all bullets; tap any single line to peek/verify memory.
+  2. **Confidence Rating & Spaced-Repetition Queue (`1d / 3d / 7d`):** Mark Micro-Topics or wrong/bookmarked PYQs as `😵 Bhool Gaya (Due Tomorrow)` / `🟡 Thoda Yaad (3 Days)` / `🟢 Pakka Yaad (7 Days)`. Includes a dedicated **"Due Today for Revision"** tab combining due Micro-Topics + missed/bookmarked PYQs + blurred Visual Flashcards!
+  3. **One-Click Deep Links:** `Open Mind-Map`, `Open PPT`, `Listen Audio`, and `Practice Only This Micro-Topic's PYQs`.
+
+---
+
+### 5. QUESTION-SPECIFIC HARD-COPY STYLE EXPLANATIONS ("1 PYQ = 4 FACTS")
+- **STRICT ZERO-TEMPLATE POLICY:** Never generate generic chapter boilerplate or synthetic fallback lines. Every pre-solved question in `public/data/gk_solutions.json` stores `verifiedFact: true` and 4 question-specific variants:
+  1. **Memory Trick / Hook (Default):** Ultra-short 2–4 line acronym, mnemonic story, or elimination trick specific to THAT question's exact names/dates/terms.
+  2. **Zero-Level Story Breakdown:** Clean point-by-point Hindi (+ English technical term) explanation connecting *Who / When / Where / Why* from scratch.
+  3. **Why Not Other Options? ("1 PYQ = 4 Facts"):** Explains specifically what EACH of the 3 wrong options (A/B/C/D) actually refers to (so every single MCQ teaches 4 verified GK facts!).
+  4. **Connected Timeline / Article / Static Rule:** Underlying dynasty sequence, constitutional rule, or scientific law.
+- **Hardbook Clean Typography (`RichFactText`):** Renders `**bold**` highlights, stacked printed fractions `[[num/den]]` (for Polity `[[2/3]]` majorities, Chemistry valency/formulas, Physics ratios), and highlighted **Ans** pills cleanly without raw LaTeX (`$` or `\frac`).
+- **Live Gemini Vision Fallback:** Any unsolved/image question or custom doubt automatically streams SSE answers via `/api/gemini/question-chat-stream` & `/api/gemini/solve-question` (`gemini-3.1-flash-lite` + `ThinkingLevel.MINIMAL`, multimodal image support) and caches the specific explanation in `localStorage` for future `0ms` instant opens.
+
+---
+
+### 6. COMPLETE NAVIGATION & ALL MICRO/MACRO WORKSPACES (10 TABS)
+Top Bar uses strict 3-Zone layout (Wordmark · Single-line Nav + Mobile Pill Bar · PWA Install + Theme Switch + One-Tap Account Menu + Export PDF):
+1. **Learning Path (`IndexTrackerView`):**
+   - Split Hero Banner + **"Continue / Start Visuals → Bullets → PYQs"** recommended CTA + Export/Source PDFs button + custom dark artwork with rotating SVG atlas overlay.
+   - **"80/20 High-ROI Beginner Order" Toggle:** Reorders syllabus so highest-weightage, fastest-scoring chapters appear first for a beginner.
+   - 4-Column Monolithic Telemetry Bar: Total 2024+2025 PYQs, Questions Solved + `%` progress shimmer, Accuracy `%` (Correct/Wrong), Rapid Sets + Visual Decks + Mocks + Revision Queue counts.
+   - Multi-User Cloud Sync Strip + Today's Live Study Log Snapshot Strip (Time, Qs, Accuracy, Rapid Sets, Mocks, Visuals, Streak) + Rapid 10 Sequential Deck (Lock/Unlock/Complete set pills).
+   - 3-Card Mastery Strip: Round 1 Chapters, Round 2 Revisions, Priority Focus Area (auto-detects weakest topic `>=5` attempts with Drill/Concepts buttons).
+   - Interactive **Weightage Observatory (`WeightageObservatory`):** 3 chart toggle modes (`Exam Weightage`, `2024 vs 2025 Shift Trend`, `Your Mastery %`) + click any subject/chapter bar to preview its key visual/fact + **Live Quick-Fire Single-Question Solver** ("Skip / Next Unsolved" + inline Gemini/Saved explanation).
+   - Syllabus Directory: Search bar, Subject filter pills, Status filter pills (`All`, `Pending`, `Rapid Sets ✓`, `Completed`), **Cards vs Table view switcher**, Round 1 / Round 2 / Completed toggles, quick action buttons (`Visuals`, `Bullets`, `Practice`, `Rapid 10`, `Mock`), and JSON Backup Export / Import / Two-Step Confirmed Reset.
+2. **Visual Vault (`VisualVaultView`):** Interactive Mind-Maps + Infographic PPT Decks + Hotspot SVG Diagrams + Wikipedia Real Images & Picture-Quiz.
+3. **Revision (`RevisionVaultView`):** Micro-Topic Short-Bullet Revision + Blur Recall + `1d/3d/7d` Spaced Repetition Due Queue.
+4. **Sequenced Practice (`TopicPracticeView`):**
+   - Renders **Story Micro-Block Headers + Beginner Story Primers** above clustered PYQs, plus toggle between *Story Sequence (Recommended)* and *Shift/Year Order*.
+   - Filters: Year (`All/2024/2025`), Status (`All/Unsolved/Wrong/Revision`), Micro-Topic dropdown, and `Repeated PYQs Only` (`🔥`).
+   - 1-Column vs 2-Column card layout toggle, 25/page pagination with ellipsis, clickable End-of-Chapter Answer Key Grid (auto-scrolls & highlights Q#), Clear Question Attempt, Bookmark Revision, Short Solution Block + Inline Gemini Chat (`Memory Hook`, `Story Breakdown`, `Why Not Others`, `Connected Timeline`, `Open Visual`), Clear Chapter Progress, and A4 Print Workbook.
+5. **Rapid 10 (`RapidPracticeView`):** Sequential 10-PYQ sprint sets (`Set 1` unlocks `Set 2`), live `MM:SS` timer, Auto-Advance toggle, Bookmark, exact cursor resume (`rapidResume` + `rapidCursorByTopic`), inline solution + Gemini chat, End-of-Set Scorecard.
+6. **CBT Mocks (`TopicMockView`):**
+   - Modes: **Chapter-wise**, **Subject-wise**, and **Official 40-Q RRB NTPC UG CBT-1 General Awareness Mock** (matching real exam subject weightage).
+   - 4 Stages: `Lobby` (Search, `15 / 30 / All Unseen` selector, balanced 2024+2025 sampling, unseen-only pool `mockSeenByTopic` + Reset Seen Pool, past mock history) → `Instructions + Mandatory Declaration` → `Running CBT` (Countdown timer, Pause cover hiding questions, Submit Confirmation modal, authentic **5-State Question Palette** [`Not Visited`, `Not Answered`, `Answered`, `Marked`, `Answered & Marked`], Save & Next / Clear / Mark for Review / Previous, per-question `timeSpentSec`) → `Result & Deep Review` (`+1` correct, `-1/3` wrong, Net Score, Accuracy %, 3 tabs: `Detailed Review` with All/Correct/Wrong/Skipped filter + inline solutions & Gemini chat, `Answer Key`, `Chapter Key Facts & Mind-Map`).
+7. **Weakness Diagnostics (`ConceptDiagnosticsView`):**
+   - Tracks `wrongCount`, `attemptCount`, `lastWrongAt` across all modes; classifies severity (`Critical: Repeated Trouble`, `Recurring: Needs Practice`, `Watch: Single Miss`, `Accurate`).
+   - 3 Views: `Per-Question Audit` (`weak/strong/all`), `Micro-Concept Radar` (`All Trouble / Repeated Only / All Concepts`, sorted by Severity / Wrong Hits / Error Rate), `Chapter Health`.
+   - Batch Gemini AI Diagnosis (`POST /api/gemini/analyze-attempts`) detecting fact-confusion pairs (e.g., *"Confused Governor Art 213 vs President Art 123"*) + 1-line memory fix, cached by attempt signature + one-click **"Drill Wrong Qs"** into Practice.
+8. **Timeline & Fact Bank (`AllLogicsView`):** Searchable Chronologies, Constitutional Articles, Science Laws & Static Tables across all chapters with horizontal sticky jump bar.
+9. **Solutions Bank (`SolutionsBankView`):** Full-text cross-chapter search across PYQs, answers, memory hooks & wrong-option facts (`25/page` pagination).
+10. **Daily Log (`DailyActivityView`):**
+    - Automatic `1s` active study timer (counts ONLY when `document.visibilityState === 'visible'` AND interaction occurred within `90s`, batched every `15s` + on tab switch/`pagehide`, with real-time live second display) across all modes including `Visual Vault` & `Revision`.
+    - Tracks Total Study Time, Questions Practiced (`Correct / Wrong / Accuracy %`), Rapid Sets, CBT Mocks, Visual Slides/Mind-Maps/Diagrams Mastered, Revision Cards Cleared, Gemini Doubts Asked, Topics Touched, First & Last Study Clock Times, and Consecutive **Study Streak**.
+    - Date Navigator, 14-Day Rolling Interactive Bar Chart (`Time (min)` vs `Questions`), Mode Distribution Bars, Filterable Chronological Timeline (`All`, `Rapid Sets`, `Mocks`, `Visuals`, `Questions`, `Gemini AI`), and **"Copy Daily Summary"** button for WhatsApp/Telegram check-in.
+
+---
+
+### 7. BACKEND EXPRESS, FIREBASE CLOUD SYNC, OFFLINE PWA & BUILD GUARDRAILS
+- **Firebase Auth & Real-Time Cloud Firestore Sync:**
+  - Google One-Tap / Popup Sign-In (`select_account` prompt), Switch Account, Sign Out, Account Menu with live sync state.
+  - Per-UID `localStorage` isolation (`gk_progress_${uid}` vs `gk_progress_guest`); merges guest progress on Guest→User sign-in and strictly prevents cross-user leakage when switching User A → User B; `onSnapshot` conflict-safe deep merge (`mergeUserProgress` merging `attempts` by latest `updatedAt` & max `wrongCount`, unioning `rapidSetsCompleted`/`mockSeenByTopic`/`visualDecksDone`/`microTopicConfidence`, deduplicating `mockHistory`, merging `dailyActivity` cleanly).
+  - Strict `firestore.rules` scoped to `/users/{uid}/...` with schema validation.
+- **Offline PWA (`vite-plugin-pwa` + `public/sw.js` + `offlineCache.ts`):**
+  - `workbox.maximumFileSizeToCacheInBytes: 25 * 1024 * 1024` so large GK/GS JSONs & cached assets build without size errors.
+  - Versioned Cache Storage (`StaleWhileRevalidate` for datasets, `CacheFirst` for fonts/diagrams/Wikipedia cached media, fast `2.5s` timeout fallback for app shell navigation), `requestIdleCallback` silent asset prewarming, and live `OfflineIndicator`.
+- **Express Server (`server.ts` on `process.env.PORT || 3000`):**
+  - Serves Vite middlewares in dev (stubbing `/@vite/client` cleanly so proxy WebSocket errors never appear) and `dist/` in production.
+  - Endpoints: `GET /api/health`, `POST /api/gemini/solve-question`, `POST /api/gemini/question-chat-stream` (SSE), `POST /api/gemini/question-chat`, `POST /api/gemini/analyze-attempts`, and `GET /api/wiki-media`.
+  - Synchronize `metadata.json` & `index.html` title/description/OG tags; verify zero errors on `tsc --noEmit` and `npm run build`.

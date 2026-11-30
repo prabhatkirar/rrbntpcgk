@@ -1,0 +1,77 @@
+Build a massive, museum-grade **3D Earth Globe, Realistic Maps & Interactive Visual Atlas Gallery (`VisualGalleryView`)** module as the visual memory centerpiece of the RRB NTPC UG 2026 GK/GS Studio.
+
+**STRICT REALISM RULE (ZERO FAKE/TOY SVGs):**
+Do **NOT** render hand-drawn CSS/SVG continent blobs, cartoon state shapes, or stick-figure maps for Geography or History. Use real **WebGL 3D (`three` / `globe.gl`)**, real **MapLibre GL JS (3D Terrain + Satellite/Topographic/Relief tiles + Natural Earth TopoJSON/GeoJSON boundaries)**, real **Three.js 3D Science Models**, and verified **Wikipedia REST API + Wikimedia Commons + NASA** high-resolution photographs, historical empire maps, and medical/scientific plates.
+
+---
+
+### SECTION A — CORE REALISTIC ENGINES & SUBJECT COVERAGE (EVERY TOPIC COVERED)
+
+1. **Interactive 3D Earth Globe (`Three.js` / `globe.gl`):**
+   - Textured with **NASA Blue Marble / Natural Earth satellite imagery**, topography bump-map, specular ocean reflection, and atmospheric rim glow.
+   - Smooth 360° drag orbit, inertial spin, pinch/scroll zoom, and cinematic `flyTo(lat, lng, altitude)` camera transitions.
+2. **Real Satellite, Terrain & Relief Map Engine (`MapLibre GL JS` / `Leaflet`):**
+   - Switchable real basemaps: **Satellite Imagery**, **3D Hillshade Topographic Terrain**, **Physical Relief**, and **Clean Political Borders** powered by accurate Natural Earth / India State GeoJSON boundaries.
+3. **Complete Geography Topic Presets (Every Single Chapter Has Dedicated Interactive Layers):**
+   - *India Location & Frontiers:* Exact 28 States + 8 UTs, International Borders (Radcliffe, Durand, McMahon), Standard Meridian (`82.5°E` Prayagraj), Tropic of Cancer (`23.5°N` crossing 8 highlighted states), Coastal States, Channels (`8°, 9°, 10°`), and Straits (*Palk, Malacca, Hormuz, Bering, Gibraltar*).
+   - *Himalayas, Ranges & Mountain Passes:* 3D Terrain fly-to across *Karakoram, Ladakh, Zanskar, Pir Panjal, Purvanchal, Aravalli, Vindhya, Satpura, Western/Eastern Ghats*, with interactive pins on **30+ Exam Passes** (*Zoji La, Banihal, Rohtang, Shipki La, Lipulekh, Nathu La, Jelep La, Bomdila, Palghat, Thalghat, Bhorghat*).
+   - *Animated River Systems, Glaciers & Dams:* Animated directional flow polylines over real terrain for **Indus (+5 tributaries), Ganga (+Yamuna, Son, Kosi, Gandak, Ghaghara), Brahmaputra, Narmada, Tapi, Mahanadi, Godavari, Krishna, Kaveri**, linking origin glaciers (*Gangotri, Mansarovar, Amarkantak, Mahabaleshwar*) and major Dams/Projects.
+   - *Monsoon Winds, Jet Streams & Ocean Currents:* 3D animated directional wind & warm/cold current arcs (*SW & NE Monsoon, Western Disturbances, El Niño/La Niña, Gulf Stream, Kuroshio, Labrador, Humboldt, Agulhas*).
+   - *Tectonic Plates, Volcanoes & Earthquakes:* 3D fault lines, Pacific *Ring of Fire*, Himalayan fold zone, active/dormant volcanoes (*Barren Island, Narcondam, Vesuvius, Stromboli, Cotopaxi*).
+   - *Soils, Crops, Minerals, Biosphere Reserves & National Parks:* Real India GeoJSON overlay + 50+ geo-pinned National Parks, Tiger Reserves & Ramsar Wetlands (*Kaziranga, Sundarbans, Jim Corbett, Gir, Silent Valley, Loktak/Keibul Lamjao, Chilika*) with real wildlife photos on click.
+   - *3D Solar System, Earth Interior & Atmosphere (`Three.js`):* Rotating textured 3D Planets with orbit speeds & exam stats, interactive 3D Earth Crust/Mantle/Core cutaway slice, and Altitude Atmosphere Explorer (*Troposphere → Exosphere*).
+4. **Complete History Visual Gallery & Geo-Anchored Story Maps:**
+   - **Authentic Wikimedia Historical Maps:** *Indus Valley Civilization Sites Map, 16 Mahajanapadas, Mauryan Empire under Ashoka, Gupta Empire, Chola Maritime Trade, Delhi Sultanate, Mughal Empire (1605), Maratha Confederacy, 1857 Revolt Map, British India & Partition*.
+   - **Geo-Anchored Campaign & Movement Routes on Real Terrain:** Animated route progression with stop-by-stop real monument/site photos for *Buddha's 4 Sacred Sites, Alexander's Invasion, Ashoka's Pillar Edicts, Vasco da Gama Route, 1857 Revolt (Meerut→Delhi→Kanpur→Lucknow→Jhansi→Arrah), Gandhi's Movements (Champaran→Kheda→Ahmedabad→Dandi→Quit India)*.
+   - **Historical Artifacts, Architecture & Portrait Gallery:** Real high-res photos of *Harappan Seals, Ashoka Pillars, Sanchi Stupa, Ajanta/Ellora, Konark, Brihadeeswarar Temple, Qutub Minar, Taj Mahal, coins, inscriptions & freedom fighters*.
+5. **Polity, Economy, Biology, Physics, Chemistry & Static GK Realistic Visual Library:**
+   - **3D Interactive Science Models (`Three.js`):** 3D Bohr Atom & Electron Shells, 3D Optics Prism Dispersion & Concave/Convex Lens Ray Bench, 3D DNA Double Helix, 3D Crystal Lattice/Allotropes (*Diamond vs Graphite vs Fullerene*).
+   - **High-Res Wikimedia Scientific Plates & Photos:** Authentic anatomical plates (*Human Heart, Brain, Nephron, Digestive Tract, Eye, Ear, Plant/Animal Cell*), Periodic Element specimen photos, Scientific Instruments (*Barometer, Seismograph, Electroscope, Microscope*), UNESCO World Heritage Sites, Classical Dances (*8 Classical + Folk*), Musical Instruments (*Sitar, Tabla, Santoor, Shehnai* + Maestro photos), and Currencies/Parliament/Supreme Court buildings.
+
+---
+
+### SECTION B — 36 INTERACTIVE "CLICK-TO-LEARN" & MEMORY FEATURES INSIDE THE GALLERY
+
+1. **Click-to-Learn Smart Hotspot Cards:** Click any location pin, river, mountain pass, temple, organ, or atom part directly on the 3D Globe, real map, or Wikimedia photo to slide open an instant **Micro-Fact Drawer** (Hindi + English bracketed terms, 3 crisp bullet hooks, mnemonic trick, and year/article/formula).
+2. **Guided "Virtual Field Trip" Auto-Tour Mode:** Press **"Start Guided Tour"** on any chapter (e.g., *Indian Rivers* or *1857 Revolt*) — camera automatically flies from stop 1 → 2 → 3 → 4 on the 3D globe/terrain with synchronized Hindi/English audio narration and slide-in photo cards.
+3. **Interactive Historical Time-Slider (`3000 BCE → 1947 CE`):** Scrub a timeline bar across History or Geology to swap historical empire maps, borders, or continental drift stages in real time.
+4. **3D Globe Day/Night Terminator & Live Timezone Explorer:** Toggle real sunlight shadow across the 3D Earth + click any longitude to calculate **GMT vs IST (`+5:30`)** live (turns tricky RRB latitude/longitude/time PYQs into visual clarity!).
+5. **Dual-Screen Side-by-Side Compare Mode:** View two visuals side-by-side (e.g., *Mauryan Map vs Mughal Map*, *Western Ghats vs Eastern Ghats*, *Warm vs Cold Ocean Currents*, *Plant Cell vs Animal Cell*, *Concave vs Convex Mirror*).
+6. **Before / After Draggable Curtain Slider:** Drag a vertical divider smoothly over the same map/image (e.g., *Political Borders vs Physical Relief Terrain*, *Ancient Harappa Map vs Modern River Course*, or *Unlabeled Plate vs Annotated Exam Labels*).
+7. **2D Map ↔ 3D Globe Seamless Morph Switch:** Toggle any Geography chapter instantly between global **3D Space View** and zoomed-in **Satellite/Terrain 2D/3D Map View**.
+8. **3D Elevation & River Gradient Profile Pop-up:** Clicking a Himalayan Pass or Mountain Range shows a real elevation comparison meter (altitude in meters, state/UT, connecting valleys).
+9. **Interactive Pin-Cluster & Layer Toggles:** Multi-checkbox layer dock on maps (`Rivers`, `Passes`, `Dams`, `National Parks`, `UNESCO Sites`, `Railway Zones`, `Ports`) — mix and match layers on one map to see spatial connections!
+10. **Fullscreen Cinema Lightbox + Magnifier Loupe Lens:** Inspect fine inscriptions, river confluences (*Panch Prayag*), or tiny map boundaries with a smooth hover **2.5× Magnifier Loupe** and pinch/wheel zoom.
+11. **"Hide All Labels" Active Recall Pin-Quiz Mode:** One toggle blanks out every place name, river, organ, or monument title on the map/photo into clickable `?` badges — tap to test your memory and reveal!
+12. **Visual Picture-Quiz Flash-Drill:** Built-in image MCQ & Identification drill (*"Identify this UNESCO monument / classical instrument / Himalayan pass / anatomical organ / historical site"*) with instant scorecard.
+13. **"Spot on the 3D Globe / Map" Reverse Challenge:** App asks *"Click where Zoji La Pass / Silent Valley / Dandi / Sundarbans is located"* — user clicks the real 3D globe/map and gets distance accuracy + instant correction fly-to!
+14. **Connected PYQs Strip Under Every Visual (`2024 + 2025`):** Directly below every 3D scene, map, or photo, show exact extracted PYQs from the question bank that tested that visual — with `🔥 Repeated X×` badges and 1-click inline solving.
+15. **One-Click "Solve This Visual's PYQs" Rapid Sprint:** Launch a mini **5-Question Visual Sprint** strictly made from the currently viewed map, dynasty, or anatomy plate!
+16. **Instant Memory Hook / Mnemonic Overlay Pill:** Every visual card has a toggleable golden **"Memory Trick"** banner (e.g., *Ganga Left vs Right Tributaries*, *8 States on Tropic of Cancer*, *7 Classical Dances & States*).
+17. **Active Recall Blur-to-Reveal Fact Sheet:** Key facts inside the visual's info drawer can be blurred into tap-to-reveal pills so you don't passively read.
+18. **Live Audio Tour & Read-Aloud (`hi-IN` / `en-IN` Web Speech API):** Listen hands-free to the visual's story, pronunciation of difficult GK names, and mnemonic while watching the 3D globe rotate.
+19. **Live Gemini Visual Tutor ("Ask About This Region / Image"):** Right inside the Gallery drawer, tap **"Ask Gemini"** (sends current visual context + Wikimedia image/metadata) to ask custom doubts like *"Is nadi aur us nadi me kya farq hai?"* or *"Iska shortcut batao"*.
+20. **Wiki-Live Deep Lookup Drawer (`/api/wiki-media`):** Click **"More Facts on Wikipedia"** on any card to load a clean, ad-free Hindi/English summary + extra Wikimedia Commons photos with proper source attribution without leaving the app.
+21. **Hover Preview Micro-Tooltip:** Hovering any gallery thumbnail or map pin shows quick 2-line preview (*Name, State/Era, Linked PYQ Count*) before clicking.
+22. **Smart Multi-Faceted Gallery Filters:** Filter instantly by **Subject**, **Chapter**, **Media Type** (`3D Globe`, `3D Science`, `Terrain Map`, `Historical Map`, `Real Photo`, `Scientific Plate`), **Difficulty**, and **Unvisited / Mastered / Bookmarked**.
+23. **Instant Omnibox Search + Coordinate/Year Jump:** Search any monument, river, pass, article, scientist, year (`1930`), or Hindi/English keyword (`"काजीरंगा"`, `"Ashoka"`, `"Nephron"`) to jump straight to that visual and auto-fly the camera there.
+24. **Custom "Visual Pins & Collections" Bookmarking:** Save favorite tricky maps/photos into personal revision folders (*"Must-Revise Before Exam"*, *"Confusing Rivers"*, *"UNESCO Sites"*).
+25. **Spaced-Repetition "Visual Memory Rating" (`Bhool Gaya` / `Thoda Yaad` / `Pakka Yaad`):** Feeds weak visuals straight into the Revision Queue so forgotten maps/photos reappear automatically after `1d / 3d / 7d`.
+26. **Interactive Concept Mind-Map Sync Link:** Every visual card includes a 1-click **"View in Mind-Map"** and **"Open PPT Slide"** cross-link (and vice-versa) so spatial maps, PPTs, and mind-maps stay unified.
+27. **Auto-Track "Visuals Explored" Progress & Daily Activity Telemetry:** Automatically logs time spent in `Visual Gallery`, counts unique maps/3D scenes/photos explored, updates chapter visual mastery `%`, and posts milestones to the Daily Log timeline.
+28. **3D Globe Theme-Adaptive Lighting & Map Style Sync:** Automatically adapts UI chrome, atmosphere shaders, and map contrast between **Glacier Opal Light Mode** and **Midnight Aurora Dark Mode** (keeping real satellite/map colors crystal clear in both themes).
+29. **Keyboard Shortcut Cockpit:** `ArrowLeft`/`ArrowRight` (previous/next stop in tour or gallery), `Space` (flip recall blur / play-pause tour), `F` (fullscreen lightbox), `M` (toggle map labels), `/` (focus search).
+30. **Interactive Coordinate & Distance Ruler Tool on Maps:** Click two points on the India/World map (e.g., *Indira Col to Kanyakumari* or *Kibithu to Guhar Moti*) to visualize real geodesic distance & lat/long span!
+31. **Exam-Trap "Confusing Twins" Quick Switcher:** Directly inside relevant visuals, show a 1-click **"Compare Twin"** pill (e.g., *Shipki La vs Lipulekh*, *Indus Dolphin vs Gangetic Dolphin*, *Ajanta vs Ellora*, *El Niño vs La Niña*) to kill common RRB negative-marking traps.
+32. **Offline Atlas Pack & Auto-Cache Status Badge:** Shows `Offline Ready ✓` badge on visuals whose 3D textures, GeoJSON boundaries, and Wikipedia photos are cached locally (`public/atlas/` + Cache Storage), plus a **"Download All Chapter Visuals Offline"** button per subject.
+33. **Custom User Sticky Notes on Any Visual:** Let students write & save a tiny 1-line personal Hindi/Hinglish note on any map or photo (synced to `localStorage` & Firestore!).
+34. **A4 Visual Poster & Study Sheet Print / Snapshot:** Clean print button inside any map/gallery card generating a crisp A4 study poster (Real Image/Map snapshot + Key Pin Table + Linked Mnemonic + Top 3 PYQs).
+35. **Mobile Touch & Gesture Native Controls:** Smooth 1-finger rotate / 2-finger pinch-zoom on 3D Globe & Lightbox, swipe-left/right slide switching, and bottom-sheet drawer for mobile hotspot cards.
+36. **Graceful Offline & Slow-Network Fallbacks:** If a user opens an uncached online Wikipedia image or satellite tile while offline, seamlessly fall back to bundled offline Natural Earth vector/relief GeoJSON maps + locally cached assets with a clean status badge — zero broken image icons ever.
+
+---
+
+### SECTION C — DATA, BACKEND & STORAGE INTEGRATION
+- **Express Backend (`GET /api/wiki-media?query=...&lang=hi|en`):** Proxies Wikipedia REST Summary API + Wikimedia Commons API cleanly (CORS-free, rate-safe, in-memory LRU cache, sanitized attribution + thumbnail & high-res URLs).
+- **Offline Assets (`public/atlas/` + Workbox + `public/sw.js`):** Pre-bundle compressed Natural Earth GeoJSON (`countries`, `india-states`, `major-rivers`) + NASA Earth textures (`albedo`, `bump`) so 3D Globe & India Maps launch instantaneously even without internet; cache Wikimedia photos into Cache Storage automatically on first view.
+- **Progress Persistence (`UserProgress`):** Persist `visualsExploredIds[]`, `visualConfidenceById{}`, `visualBookmarks[]`, `visualNotesById{}`, and `visualQuizScores{}` across `localStorage` and Cloud Firestore (`mergeUserProgress`) cleanly.

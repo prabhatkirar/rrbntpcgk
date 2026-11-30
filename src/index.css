@@ -1,0 +1,389 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Restrained Modern Editorial Atlas Design System (85% Clean Neutrals + 15% Refined Rose-Gold & Amber):
+ *   Dark Mode:  Obsidian Carbon & Soft Rose-Gold (#090B11 canvas, #121724 surface)
+ *   Light Mode: Crisp Pearl Slate & Rose Accent (#EEF2F7 canvas, #F7F9FC surface — ZERO pure #FFFFFF)
+ *   Presets:    rose (Default) | gold | emerald | sepia
+ */
+
+:root,
+:root[data-accent="rose"] {
+  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-hindi: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --hindi-font-scale: 1;
+
+  /* Crisp Pearl Slate Light Palette (Zero #FFFFFF) */
+  --bg-canvas: #EEF2F7;
+  --bg-surface: #F7F9FC;
+  --bg-surface-alt: #E5EBF3;
+  --bg-elevated: #F2F5FA;
+  --bg-card-paper: #F7F9FC;
+  --ink-primary: #0F172A;
+  --ink-secondary: #334155;
+  --ink-muted: #64748B;
+  --border-subtle: #CBD5E1;
+  --border-strong: rgba(225, 29, 72, 0.32);
+  --accent-primary: #E11D48;
+  --accent-secondary: #EC4899;
+  --accent-gold: #D97706;
+  --accent-soft: rgba(225, 29, 72, 0.09);
+  --accent-glow: rgba(225, 29, 72, 0.18);
+  --btn-primary-bg: #E11D48;
+  --btn-primary-hover: #BE123C;
+  --grid-line: rgba(15, 23, 42, 0.035);
+}
+
+.dark,
+.dark[data-accent="rose"] {
+  /* Obsidian Carbon & Soft Rose-Gold Dark Palette */
+  --bg-canvas: #090B11;
+  --bg-surface: #121724;
+  --bg-surface-alt: #182032;
+  --bg-elevated: #141B2B;
+  --bg-card-paper: #F7F9FC;
+  --ink-primary: #F8FAFC;
+  --ink-secondary: #CBD5E1;
+  --ink-muted: #94A3B8;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(236, 72, 153, 0.36);
+  --accent-primary: #EC4899;
+  --accent-secondary: #F43F5E;
+  --accent-gold: #F59E0B;
+  --accent-soft: rgba(236, 72, 153, 0.14);
+  --accent-glow: rgba(244, 63, 94, 0.24);
+  --btn-primary-bg: #E11D48;
+  --btn-primary-hover: #BE123C;
+  --grid-line: rgba(255, 255, 255, 0.028);
+}
+
+/* Preset 2: Champagne Amber (85% clean slate + 15% amber/gold accent) */
+:root[data-accent="gold"] {
+  --bg-canvas: #EEF2F7;
+  --bg-surface: #F7F9FC;
+  --bg-surface-alt: #E5EBF3;
+  --bg-elevated: #F2F5FA;
+  --bg-card-paper: #F7F9FC;
+  --ink-primary: #0F172A;
+  --ink-secondary: #334155;
+  --ink-muted: #64748B;
+  --border-subtle: #CBD5E1;
+  --border-strong: rgba(217, 119, 6, 0.34);
+  --accent-primary: #B45309;
+  --accent-secondary: #D97706;
+  --accent-gold: #92400E;
+  --accent-soft: rgba(217, 119, 6, 0.1);
+  --accent-glow: rgba(217, 119, 6, 0.2);
+  --btn-primary-bg: #B45309;
+  --btn-primary-hover: #92400E;
+  --grid-line: rgba(15, 23, 42, 0.035);
+}
+
+.dark[data-accent="gold"] {
+  --bg-canvas: #090B11;
+  --bg-surface: #121724;
+  --bg-surface-alt: #182032;
+  --bg-elevated: #141B2B;
+  --bg-card-paper: #F7F9FC;
+  --ink-primary: #F8FAFC;
+  --ink-secondary: #CBD5E1;
+  --ink-muted: #94A3B8;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(245, 158, 11, 0.36);
+  --accent-primary: #F59E0B;
+  --accent-secondary: #FBBF24;
+  --accent-gold: #FDE68A;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --accent-glow: rgba(245, 158, 11, 0.24);
+  --btn-primary-bg: #D97706;
+  --btn-primary-hover: #B45309;
+  --grid-line: rgba(255, 255, 255, 0.028);
+}
+
+/* Preset 3: Emerald Slate */
+:root[data-accent="emerald"] {
+  --bg-canvas: #EEF2F7;
+  --bg-surface: #F7F9FC;
+  --bg-surface-alt: #E5EBF3;
+  --bg-elevated: #F2F5FA;
+  --bg-card-paper: #F7F9FC;
+  --ink-primary: #0F172A;
+  --ink-secondary: #334155;
+  --ink-muted: #64748B;
+  --border-subtle: #CBD5E1;
+  --border-strong: rgba(5, 150, 105, 0.32);
+  --accent-primary: #047857;
+  --accent-secondary: #0891B2;
+  --accent-gold: #B45309;
+  --accent-soft: rgba(5, 150, 105, 0.1);
+  --accent-glow: rgba(16, 185, 129, 0.2);
+  --btn-primary-bg: #047857;
+  --btn-primary-hover: #065F46;
+  --grid-line: rgba(15, 23, 42, 0.035);
+}
+
+.dark[data-accent="emerald"] {
+  --bg-canvas: #090B11;
+  --bg-surface: #121724;
+  --bg-surface-alt: #182032;
+  --bg-elevated: #141B2B;
+  --bg-card-paper: #F7F9FC;
+  --ink-primary: #F8FAFC;
+  --ink-secondary: #CBD5E1;
+  --ink-muted: #94A3B8;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(52, 211, 153, 0.36);
+  --accent-primary: #10B981;
+  --accent-secondary: #38BDF8;
+  --accent-gold: #FBBF24;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-glow: rgba(16, 185, 129, 0.24);
+  --btn-primary-bg: #059669;
+  --btn-primary-hover: #047857;
+  --grid-line: rgba(255, 255, 255, 0.028);
+}
+
+/* Preset 4: Warm Editorial */
+:root[data-accent="sepia"] {
+  --bg-canvas: #EFECE6;
+  --bg-surface: #F7F4EE;
+  --bg-surface-alt: #E6E0D6;
+  --bg-elevated: #F2EDE4;
+  --bg-card-paper: #F7F4EE;
+  --ink-primary: #1C1917;
+  --ink-secondary: #44403C;
+  --ink-muted: #78716C;
+  --border-subtle: #D6D0C4;
+  --border-strong: rgba(194, 65, 12, 0.32);
+  --accent-primary: #C2410C;
+  --accent-secondary: #D97706;
+  --accent-gold: #B45309;
+  --accent-soft: rgba(194, 65, 12, 0.1);
+  --accent-glow: rgba(194, 65, 12, 0.18);
+  --btn-primary-bg: #C2410C;
+  --btn-primary-hover: #9A3412;
+  --grid-line: rgba(28, 25, 23, 0.035);
+}
+
+.dark[data-accent="sepia"] {
+  --bg-canvas: #0D0C0B;
+  --bg-surface: #171513;
+  --bg-surface-alt: #211E1B;
+  --bg-elevated: #1C1916;
+  --bg-card-paper: #F7F4EE;
+  --ink-primary: #FAF8F5;
+  --ink-secondary: #D6D3D1;
+  --ink-muted: #A8A29E;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(251, 146, 60, 0.36);
+  --accent-primary: #FB923C;
+  --accent-secondary: #F59E0B;
+  --accent-gold: #FCD34D;
+  --accent-soft: rgba(251, 146, 60, 0.14);
+  --accent-glow: rgba(251, 146, 60, 0.22);
+  --btn-primary-bg: #C2410C;
+  --btn-primary-hover: #9A3412;
+  --grid-line: rgba(255, 255, 255, 0.025);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-hindi {
+  font-family: var(--font-hindi);
+  line-height: 1.75;
+}
+
+.font-hindi-scaled {
+  font-family: var(--font-hindi);
+  font-size: calc(1rem * var(--hindi-font-scale, 1));
+  line-height: 1.85;
+}
+
+.font-hindi-scaled-sm {
+  font-family: var(--font-hindi);
+  font-size: calc(0.875rem * var(--hindi-font-scale, 1));
+  line-height: 1.85;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp Editorial Paper Question Card surface (High-Contrast Devanagari Legibility) */
+.paper-flashcard {
+  background-color: var(--bg-card-paper);
+  color: #0F172A;
+  border: 1px solid var(--border-subtle);
+}
+
+.dark .paper-flashcard {
+  background-color: var(--bg-card-paper);
+  color: #0F172A;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.6);
+}
+
+/* Disciplined Clean Neutral Surfaces (Zero blur slop, zero pure #FFFFFF in Light mode) */
+.atlas-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.atlas-surface-alt {
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Primary Buttons & Subtle Accent States */
+.accent-btn {
+  background-color: var(--btn-primary-bg);
+  color: #F8FAFC;
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.accent-btn:hover:not(:disabled) {
+  background-color: var(--btn-primary-hover);
+  box-shadow: 0 4px 16px -4px var(--accent-glow);
+}
+
+.accent-soft-badge {
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.glass-icon-capsule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.625rem;
+  transition: transform 160ms ease;
+}
+
+/* Kinetic Animations & Shimmering Skeletons */
+@keyframes skeletonShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes stageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface-alt);
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+  animation: skeletonShimmer 1.45s ease-in-out infinite;
+}
+
+.stage-enter {
+  animation: stageEnter 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.card-kinetic {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease;
+}
+
+.card-kinetic:hover {
+  transform: translate3d(0, -1px, 0);
+  border-color: var(--border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-enter,
+  .skeleton-shimmer::after {
+    animation: none !important;
+  }
+  .card-kinetic {
+    transition: none !important;
+  }
+}
+
+/* Scrollbar polish */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Clean A4 Portrait Print Workbook Rules */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #091428 !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .paper-flashcard,
+  .atlas-surface,
+  .atlas-surface-alt {
+    background: #ffffff !important;
+    color: #091428 !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

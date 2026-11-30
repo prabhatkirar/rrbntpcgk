@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Private user account profile isolated per userId.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "createdAt", "updatedAt"]
+    },
+    "UserStudyState": {
+      "title": "UserStudyState",
+      "description": "Per-user study progress, attempts, mock history, spaced repetition queue, and daily study logs.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schemaVersion": {
+          "type": "integer"
+        },
+        "highRoiOrder": {
+          "type": "boolean"
+        },
+        "updatedAtMs": {
+          "type": "number"
+        },
+        "progressPayload": {
+          "type": "object",
+          "description": "Nested study state maps (attempts, bookmarks, round1Done, round2Done, completedTopics, rapidSetsCompleted, mockSeenByTopic, mockHistory, visualDecksDone, mindMapsDone, diagramsDone, confidenceQueue, dailyActivity, customAiSolutions, customAiDiagnostics)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "schemaVersion", "updatedAtMs", "progressPayload", "createdAt", "updatedAt"]
+    },
+    "VisualCatalogItem": {
+      "title": "VisualCatalogItem",
+      "description": "Shared non-PII visual reference plate metadata linking Wikimedia/book assets to GK topics and PYQs.",
+      "type": "object",
+      "properties": {
+        "visualId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "query": { "type": "string", "maxLength": 160 },
+        "title": { "type": "string", "maxLength": 240 },
+        "subjectId": { "type": "string", "maxLength": 64 },
+        "topicId": { "type": "string", "maxLength": 64 },
+        "localAssetPath": { "type": "string", "maxLength": 260 },
+        "sourceUrl": { "type": "string", "maxLength": 500 },
+        "attribution": { "type": "string", "maxLength": 200 },
+        "summaryHi": { "type": "string", "maxLength": 4000 },
+        "summaryEn": { "type": "string", "maxLength": 4000 },
+        "hotspots": { "type": "array" },
+        "linkedPyqIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["visualId", "query", "title", "attribution", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Isolated private user profile document (owner-only read/write)."
+    },
+    "/users/{userId}/study/{docId}": {
+      "schema": { "$ref": "#/entities/UserStudyState" },
+      "description": "Owner-scoped study progress and analytics synchronization state."
+    },
+    "/visual_catalog/{visualId}": {
+      "schema": { "$ref": "#/entities/VisualCatalogItem" },
+      "description": "Shared non-PII Visual Atlas & Book Plate catalog."
+    }
+  }
+}

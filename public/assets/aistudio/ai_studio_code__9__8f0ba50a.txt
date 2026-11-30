@@ -1,0 +1,113 @@
+Build and integrate the complete **Glowing Rose-Pink Visual Theme**, **Zero-SVG 3D Globe & 36-Feature Visual Atlas Gallery (with Permanent DB Image Caching & Multi-Source + AI Image Generation Fallback)**, **Uploaded Book Ingestion**, and **Unified Question-Specific Gemini AI + 0ms Hardbook Solution System** across the entire GK/GS application.
+
+---
+
+### 1. SIGNATURE THEME UPGRADE — "GLOWING ROSE-QUARTZ & NEON MAGENTA AURORA"
+Replace blue-dominant styling across the entire app with a luminous, high-contrast **Pink Glowing Theme** (persisted in `localStorage`, toggled from header):
+- **Dark Mode — "Midnight Neon Rose-Aurora":**
+  - Deep velvety obsidian-plum backdrop (`#080412` to `#10061F`) with breathing GPU-composited ambient aurora orbs in **Neon Rose (`#F43F5E`), Hot Pink (`#EC4899`), Fuchsia (`#D946EF`), and Soft Violet (`#A855F7`)**.
+  - Frosted smoked-glass cards (`backdrop-blur-xl`) with **luminous glowing pink borders (`rgba(236, 72, 153, 0.28)`)** and soft neon bloom shadows (`0 0 28px -8px rgba(236, 72, 153, 0.38)` on hover/focus).
+  - Molten **Rose-Pink → Magenta → Champagne Gold** primary CTAs (`box-shadow: 0 10px 28px -6px rgba(236, 72, 153, 0.55)`).
+  - High-contrast **Warm Rose-Ivory (`#F7EFF4`) question & reading cards** with deep `#160A24` ink so Devanagari Hindi script, maps, and plates stay razor-sharp without eye strain.
+- **Light Mode — "Blush Rose-Quartz & Pearl Silk":**
+  - Soft tinted rose-pearl & silk-lavender backgrounds (`#F6EAF2`, `#FBF1F7`, `#EDE0EA`) with subtle rose-magenta radial glows and faint `48px` cartographic grid — **strictly ZERO harsh pure `#FFFFFF`** on cards or panels.
+  - Deep plum-charcoal text (`#1B0B28`), glowing rose-quartz card borders, and vibrant rose-magenta accent badges & progress shimmer bars.
+
+---
+
+### 2. ZERO-SVG REALISTIC VISUAL ENGINE + GUARANTEED HIGH-QUALITY IMAGE WATERFALL (SAVED TO DATABASE)
+**STRICT ANTI-SVG VISUAL RULE:**
+Do **NOT** draw `<svg>` continent blobs, state outlines, river lines, anatomy cartoons, timelines, or mind-maps. Use strictly:
+- Real **WebGL 3D (`three` / `globe.gl`)** scenes,
+- Real **MapLibre GL JS** Satellite/Topographic Terrain maps + Natural Earth TopoJSON/GeoJSON boundaries (bundled offline in `public/atlas/`),
+- Real **HTML/CSS + HTML5 Canvas** boards (with standard UI icons only on buttons), and
+- **100% Guaranteed High-Resolution Real Images** (NEVER leave any topic or visual card without a crisp image!).
+
+**4-TIER "ALWAYS-SHOW-IMAGE & FETCH-ONCE-SAVE-TO-DB" PIPELINE:**
+Implement a smart visual resolver (`GET /api/wiki-media?query=...&visualId=...&lang=hi|en` + `scripts/syncVisualsToDb.ts`):
+1. **Tier 1 — Permanent Database (`0ms` Instant):** Check **Cloud Firestore (`visual_catalog/{visualId}`)** and local disk manifest (`public/visual-cache/` + `public/data/visual_catalog.json`). If already stored, serve immediately with zero external network latency.
+2. **Tier 2 — Wikimedia Commons & Wikipedia High-Res First:** Query **Wikimedia Commons API (`iiurlwidth=1600`)** + **Wikipedia REST API (`hi` & `en`)** selecting ONLY crisp, high-resolution, aspect-appropriate landscape/portrait photographs, historical empire maps, or authentic scientific plates (filtering out low-res thumbnails, SVG icons, and flag-stubs).
+3. **Tier 3 — 3rd-Party Stock & Open Science Fallback (Pexels / Unsplash / NASA):** If Wikimedia Commons lacks a clean high-res photo for that query, automatically fall back to **Pexels API / Unsplash API / NASA Open Image API** (server-side keys via `process.env`) to retrieve a verified high-resolution photograph with photographer/source attribution.
+4. **Tier 4 — Automatic AI Educational Image Generation Fallback (`@google/genai`):** If no verified image exists across 3rd-party sources (e.g., abstract GS concepts like *Fundamental Rights Art 21*, *Mixed Economy*, *Indus Town Planning*, *Nephron Ultrafiltration*, *Monsoon Jet Stream*), automatically generate a crisp, high-resolution museum-grade educational visual via **Gemini Image Generation (`gemini-2.5-flash-image`)** on the backend!
+5. **Permanent Save After First Fetch:** Immediately after Tiers 2, 3, or 4 succeed, download/save the compressed high-res `.webp`/`.jpg` into `public/visual-cache/`, write full metadata (`visualId`, `title`, `subjectId`, `topicId`, `localAssetPath`, `sourceProvider`, `attribution`, `summaryHi`, `summaryEn`, `hotspots[]`, `linkedPyqIds[]`, `updatedAt`) into **Cloud Firestore `visual_catalog`** + local JSON index, and cache on the client via Workbox `CacheFirst` / Cache Storage so **subsequent loads are always instant and offline-ready**.
+
+---
+
+### 3. INTEGRATE UPLOADED REFERENCE BOOK PDF(s) INTO GALLERY, NOTES & PYQs
+Inspect all uploaded **Book PDF(s)** (and any uploaded 2024/2025 PYQ PDFs) in the workspace (`public/assets/aistudio/` or attachments) and run an ingestion script (`scripts/ingestBookAndVisuals.py` / `scripts/buildGkWorkspace.ts`):
+- **Micro-Topic Zero-Level Bullet Revision (`RevisionVaultView`):** Divide every book chapter into crisp **Micro-Topics** with ultra-short **6–10 word 1-line memory bullets** (`🔹 [Bold Trigger] ➔ [Exact Fact / Year / River / Article / Organ]`, Hindi + English bracket terms, zero long paragraphs) compatible with Active Recall Blur mode.
+- **3D Globe & Real Visual Mapping:** Extract all places, rivers, mountain passes, national parks, monuments, dynasties, battle routes, scientists, and biological systems from the uploaded books → attach 3D coordinates, terrain presets, and queue them into the **4-Tier Visual DB Sync** so every single book topic has a high-res image / 3D map saved in the database!
+- **Infographic PPT Slide Decks & HTML5 Canvas/Card Mind-Maps (Zero SVG):** Build 8–15 infographic slides per chapter (max 35–50 words/slide paired with the cached high-res visuals) and interactive HTML/Canvas Mind-Maps.
+- **Source Books Modal:** List all uploaded Book PDFs inside the **Export / Source Books Modal** for quick offline access.
+
+---
+
+### 4. 3D GLOBE, REAL MAPS & 36-FEATURE VISUAL ATLAS GALLERY (`VisualGalleryView`)
+Cover every Geography, History, Polity, Biology, Physics, Chemistry, Economy & Static GK chapter with:
+- **Interactive 3D Earth Globe (`three` / `globe.gl`) & Real Satellite/Terrain Maps (`MapLibre GL JS`):** Bundled offline Earth textures & Natural Earth GeoJSON in `public/atlas/`, Equator/Tropic of Cancer (8 Indian states)/IST `82.5°E`, 30+ Mountain Passes 3D terrain fly-to, animated Rivers & Dams, Monsoon Winds & Ocean Currents, Tectonic Plates & Ring of Fire, National Parks, 3D Solar System & Earth Interior Cutaway, **History Geo-Anchored Story Maps** (*Indus, Maurya, Gupta, Mughal, 1857 Revolt, Gandhi's Movements, Buddha's 4 Sites*), and **3D Interactive Science Models (`three`)** (*Bohr Atom, Optics Ray Bench, DNA Double Helix*).
+- **All 36 Interactive Click-to-Learn Gallery Features:**
+  1. Click-to-Learn Smart Hotspot Cards (HTML/CSS pins layered on real maps/photos opening Hindi+English Micro-Facts & Mnemonics).
+  2. Guided "Virtual Field Trip" Auto-Tour (fly-to camera + synchronized audio + slide-in photos).
+  3. Historical Time-Slider (`3000 BCE → 1947 CE`) swapping cached empire maps.
+  4. 3D Globe Day/Night Terminator & Live GMT ↔ IST Timezone Calculator.
+  5. Dual-Screen Side-by-Side Compare (*Maurya vs Mughal*, *Warm vs Cold Currents*, *Concave vs Convex*).
+  6. Draggable Before/After Curtain Slider (*Political vs Terrain*, *Unlabeled vs Annotated*).
+  7. Seamless 3D Globe ↔ Satellite/Terrain 2D/3D Map Toggle.
+  8. 3D Elevation & Mountain Pass Gradient Pop-ups.
+  9. Multi-Layer Map Toggle Dock (`Rivers`, `Passes`, `Dams`, `Parks`, `UNESCO`, `Ports`, `Rail Zones`).
+  10. Fullscreen Cinema Lightbox + **2.5× Hover Magnifier Loupe Lens** + Pinch/Wheel Zoom.
+  11. **"Hide All Labels" Active Recall Pin-Quiz** (turns pins into clickable `?` badges).
+  12. Visual Picture-Quiz Flashcards (identify monuments, organs, instruments, passes).
+  13. **"Spot on 3D Globe / Map" Reverse Challenge** (click location & score distance accuracy).
+  14. **Connected `2024 + 2025` PYQs Strip** under every visual with `🔥 Repeated X×` badges.
+  15. 1-Click 5-Q Visual Rapid Sprint from current visual.
+  16. Toggleable Glowing Pink-Gold Memory Hook / Mnemonic Banner.
+  17. Active Recall Blur-to-Reveal Fact Sheet inside detail drawer.
+  18. Audio Tour & Read-Aloud (`hi-IN` / `en-IN` Web Speech API).
+  19. Live Gemini Visual Tutor ("Ask About This Visual" sending cached image + context).
+  20. Cached Deep-Summary Drawer (with source badge: `Wikimedia` / `Pexels` / `Unsplash` / `NASA` / `AI Visual`).
+  21. Hover Preview Micro-Tooltip (*Name, State/Era, Linked PYQ Count*).
+  22. Smart Multi-Faceted Filters (Subject, Chapter, Media Type, Mastery Status).
+  23. Omnibox Search + Year/Coordinate Auto-Fly Jump.
+  24. Custom Visual Pin Collections / Folders.
+  25. Spaced-Repetition Memory Rating (`Bhool Gaya` / `Thoda Yaad` / `Pakka Yaad`) → `1d/3d/7d` Revision Queue.
+  26. 1-Click Cross-Links to Infographic PPT Deck & HTML/Canvas Mind-Map.
+  27. Auto Daily Activity Telemetry (logs visual time & visuals explored to Daily Log).
+  28. Theme-Adaptive Pink-Glowing UI & Globe Atmosphere Shaders.
+  29. Keyboard Shortcut Cockpit (`←/→`, `Space`, `F`, `M`, `/`).
+  30. Interactive Map Distance & Lat/Long Ruler Tool.
+  31. "Confusing Twins" Quick Compare Pill (*Ajanta vs Ellora*, *Shipki La vs Lipulekh*, *El Niño vs La Niña*).
+  32. `Offline DB Ready ✓` Badge & Subject-Wise Offline Download button.
+  33. Personal Sticky Note per Visual (synced to `localStorage` & Cloud Firestore).
+  34. A4 Visual Poster Print View (`@media print`).
+  35. Mobile Touch Gestures (1-finger rotate, pinch-zoom, swipe, bottom-sheet drawer).
+  36. Zero-Broken-Image Guarantee (every visual resolves through the 4-tier cache + AI fallback).
+
+---
+
+### 5. UNIFIED QUESTION-SPECIFIC GEMINI AI & 0ms HARDBOOK SOLUTIONS (EVERY QUESTION, EVERYWHERE)
+Implement the identical **Question-Specific Gemini AI & 0ms Instant Solution System** on **EVERY question card across EVERY view** (Sequenced Practice, Rapid 10 Sprint, CBT Mock Result Review, Weightage Observatory Quick-Fire Solver, Solutions Bank, Micro-Topic Revision Drills, Weakness Diagnostics, and Visual Gallery PYQs):
+
+- **Strict Zero-Template Policy (`0ms` Pre-Solved + Persistent AI Cache):**
+  - Never generate generic chapter boilerplate or synthetic placeholders. Pre-solved items in `public/data/gk_solutions.json` have `verifiedFact: true` and **4 question-specific variants** tailored strictly to THAT question:
+    1. **`memoryTrick` (Default Quick Mode):** Ultra-short 2–4 line mnemonic, acronym, story hook, or elimination shortcut specific to that question.
+    2. **`detailedSteps` (Zero-Level Breakdown):** Clean point-by-point Hindi (+ English technical bracket terms) explanation connecting *Who / When / Where / Why* from zero.
+    3. **`whyNotOthers` ("1 PYQ = 4 Facts" Option Elimination):** Explains specifically what EACH of the 3 wrong options (A/B/C/D) actually refers to, turning every MCQ into 4 memorized GK facts.
+    4. **`basicFormula` (Connected Timeline / Article / Law / Static Rule):** Exact underlying constitutional article, dynasty anchor, or scientific law.
+  - Unsolved / visual-only questions store `{ method: '', steps: [], verifiedFact: false }` with **NO fake variants**.
+
+- **Clean Hardbook Typography (`RichFactText` & `QuestionGeminiChat`):**
+  - Render `**bold**` highlights cleanly, render inline **stacked printed fractions** for `[[numerator/denominator]]` (e.g., Polity `[[2/3]]` majority, Chemistry/Physics ratios) — **never raw LaTeX (`$` or `\frac`)** — highlight trick headers, and wrap the final **`Ans:` / `उत्तर:`** in a glowing emerald/rose pill.
+
+- **Complete `ShortSolutionBlock` + `QuestionGeminiChat` Flow on Every Question:**
+  1. Clicking **"Memory Trick · Instant Solutions & AI"**, collapsed **"Memory Trick"** / **"Step-by-Step"** buttons, or any of the 4 Quick Prompt pills first checks `getSavedVariantReply()` (static `verifiedFact: true` bank + locally persisted AI cache `gk_ai_solutions_v1` / `gk_ai_variants_v1`) → opens in **`0ms`** with zero network calls and persists per-question session chat.
+  2. If `getSavedVariantReply()` returns `null` (unsolved or image question), clicking any quick prompt or **"Solve Step-by-Step (Gemini)"** automatically calls **Live Gemini Vision** (`POST /api/gemini/question-chat-stream` SSE or `POST /api/gemini/solve-question` structured JSON) with multimodal inline images (question/option/gallery images), streams live token-by-token, and **auto-saves permanently** to `localStorage` + Firestore for future `0ms` instant opens.
+  3. Supports custom Hindi/Hinglish follow-up doubts, optional background `prewarm`, graceful heavy-load/offline fallback (`navigator.onLine === false`, `429/503`) with 1-click **Retry** alert bar, and dispatches `gk-gemini-asked` events into the **Daily Activity Log**.
+
+- **Backend Express Gemini & Media Routes (`server.ts` using `@google/genai` `gemini-3.1-flash-lite` + `ThinkingLevel.MINIMAL`, `15s` timeout, 2 retries, LRU cache):**
+  - `GET /api/health`
+  - `POST /api/gemini/solve-question` (multimodal JSON `{ method, steps, trick }`)
+  - `POST /api/gemini/question-chat-stream` (SSE streaming Hardbook replies)
+  - `POST /api/gemini/question-chat` (JSON fallback)
+  - `POST /api/gemini/analyze-attempts` (Batch Micro-Concept Weakness Diagnostics analyzing up to 12 attempted questions at once with images & option comparisons, identifying exact fact-confusion pairs + 1-line fix, cached by `attemptSignature`)
+  - `GET /api/wiki-media` (4-Tier DB → Wikimedia High-Res → Pexels/Unsplash/NASA → Gemini AI Image Gen + permanent Firestore & `public/visual-cache/` saver).
